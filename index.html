@@ -905,15 +905,9 @@ dialog button{width:100%;margin-top:10px}
 (()=>{
 const q=s=>document.querySelector(s),menu=q("#menu"),card=s=>q(s).closest(".card");
 const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-/* avversario proposto */
+/* avversari: account veri */
 const opp=document.createElement("div");opp.className="card";
-opp.innerHTML='<h2>Avversario consigliato</h2><div id="opp"></div>';menu.prepend(opp);
-const elo=+rd("cc-elo",800)||800,near=b=>Math.abs((parseInt(b.lv)||elo)-elo);
-const list=BOTS.map((b,i)=>i).sort((a,b)=>near(BOTS[a])-near(BOTS[b]));let n=0;
-function draw(){const i=list[n%list.length],b=BOTS[i];
- q("#opp").innerHTML=`<img src="${b.img}" alt=""><div><b>${b.name}</b><small>${b.lv}</small>${parseInt(b.lv)&&near(b)<=200?"<em>Livello simile</em>":""}</div><button id="next" aria-label="Altro avversario">✕</button><button class="pri" id="vs">Sfida</button>`;
- q("#next").onclick=()=>{n++;draw()};q("#vs").onclick=()=>q(`.botb[data-b="${i}"]`).click()}
-draw();
+opp.innerHTML='<h2>Avversario consigliato</h2><p id="myelo"></p><div id="opp"></div>';menu.prepend(opp);
 /* schede */
 opp.dataset.tab="home";card("#modes").dataset.tab="home";card("#bots").dataset.tab="bot";card("#rCreate").dataset.tab="online";
 const loc=card("#bLocal");
@@ -925,12 +919,12 @@ q("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)tab(b.dataset.t)}
 q("#go").onclick=()=>q("#bLocal").click();tab("home");
 /* account con Firebase Authentication */
 const acc=document.createElement("button"),d=q("#dlg");acc.id="acc";acc.className="solo";q("header").append(acc);
-let user=null,fb=null;
-const name=()=>user?user.email.split("@")[0]:null,label=()=>acc.textContent="👤 "+(name()||"Accedi");label();
+let user=null,fb=null,me2=null;
+const name=()=>user?user.email.split("@")[0]:null,label=()=>acc.textContent="👤 "+(name()||"Accedi")+(me2?" · "+me2.elo:"");label();
 const V="https://www.gstatic.com/firebasejs/13.5.1/";
 function load(){return fb||(fb=(async()=>{const[a,au]=await Promise.all([import(V+"firebase-app.js"),import(V+"firebase-auth.js")]);
- const auth=au.getAuth(a.initializeApp({apiKey:"AIzaSyDjEEXt25vMaieYRi53h7M60R7IyF34z30",authDomain:"chess-53c6b.firebaseapp.com",projectId:"chess-53c6b",appId:"1:43488848512:web:73229c4a330e1baa125465"}));
- au.onAuthStateChanged(auth,u=>{user=u;label()});return{au,auth}})().catch(e=>{fb=null;throw e}))}
+ const app=a.initializeApp({apiKey:"AIzaSyDjEEXt25vMaieYRi53h7M60R7IyF34z30",authDomain:"chess-53c6b.firebaseapp.com",projectId:"chess-53c6b",appId:"1:43488848512:web:73229c4a330e1baa125465"}),auth=au.getAuth(app);
+ au.onAuthStateChanged(auth,u=>{user=u;online()});return{au,auth,app}})().catch(e=>{fb=null;throw e}))}
 load().catch(()=>{});
 const MSG={"auth/email-already-in-use":"Username già usato: prova ad accedere.","auth/invalid-credential":"Username o password errati.","auth/operation-not-allowed":"Attiva Email/password in Firebase Authentication.","auth/too-many-requests":"Troppi tentativi: riprova più tardi.","auth/network-request-failed":"Connessione assente."};
 acc.onclick=()=>{
@@ -944,6 +938,41 @@ acc.onclick=()=>{
    catch(e){err(MSG[e.code]||"Errore: "+(e.code||e.message))}};
   q("#in").onclick=()=>go(false);q("#reg").onclick=()=>go(true)}
  q("#no").onclick=()=>d.close();d.showModal()};
+/* classifica, inviti ed Elo (Firestore) */
+let db=null,list=[],n=0,match=null,stop=null,lastGid=null;
+function draw(msg){const box=q("#opp");q("#myelo").textContent=me2?"Il tuo Elo: "+me2.elo:"";
+ if(!user||!list.length){box.textContent=msg||(!user?"Accedi per sfidare giocatori veri.":"Ancora nessun altro giocatore iscritto.");return}
+ const p=list[n%list.length];box.innerHTML='<div><b></b><small></small></div><button id="next" aria-label="Altro avversario">✕</button><button class="pri" id="vs">Sfida</button>';
+ box.querySelector("b").textContent=p.name;box.querySelector("small").textContent=p.elo+" Elo · "+(Date.now()-p.last<150000?"online":"offline");
+ q("#next").onclick=()=>{n++;n%list.length?draw():refresh()};q("#vs").onclick=()=>challenge(p)}
+async function refresh(){if(!user||!db)return draw();
+ try{const{f,s}=db,res=await f.getDocs(f.query(f.collection(s,"players"),f.orderBy("last","desc"),f.limit(50)));
+  list=res.docs.filter(x=>x.id!==user.uid).map(x=>({id:x.id,...x.data()}));
+  const on=p=>Date.now()-p.last<150000;list.sort((a,b)=>on(b)-on(a)||Math.abs(a.elo-me2.elo)-Math.abs(b.elo-me2.elo));n=0;draw()}
+ catch(e){list=[];draw("Errore database: "+(e.code||e.message))}}
+async function online(){if(stop){stop();stop=null}me2=null;list=[];label();draw();if(!user)return;
+ try{const{app}=await load(),f=await import(V+"firebase-firestore.js"),s=f.getFirestore(app);db={f,s};
+  const ref=f.doc(s,"players",user.uid),snap=await f.getDoc(ref);
+  me2=snap.exists()?snap.data():{name:name(),elo:800};me2.last=Date.now();await f.setDoc(ref,me2);label();
+  const inv=f.doc(s,"invites",user.uid);
+  stop=f.onSnapshot(inv,x=>{const v=x.data();if(!v||Date.now()-v.ts>180000||d.open)return;
+   d.innerHTML='<h2></h2><button class="pri" id="ok">Accetta</button><button id="no">Rifiuta</button>';
+   d.querySelector("h2").textContent=v.name+" ("+v.elo+") ti sfida";
+   q("#ok").onclick=()=>{d.close();f.deleteDoc(inv);match={elo:v.elo};q("#rIn").value=v.code;tab("online");joinRoom()};
+   q("#no").onclick=()=>{d.close();f.deleteDoc(inv)};d.showModal()});
+  refresh()}catch(e){draw("Errore database: "+(e.code||e.message))}}
+function challenge(p){pickMode(()=>{match={elo:p.elo};tab("online");q("#rCode").textContent="";hostRoom();let t=0;
+ const w=setInterval(async()=>{const c=q("#rCode").textContent;if(++t>40)clearInterval(w);if(!c)return;clearInterval(w);
+  try{await db.f.setDoc(db.f.doc(db.s,"invites",p.id),{from:user.uid,name:me2.name,elo:me2.elo,code:c,ts:Date.now()});q("#rSt").textContent="Sfida inviata a "+p.name+". In attesa…"}
+  catch(e){q("#rSt").textContent="Invito non inviato: "+(e.code||e.message)}},250)})}
+["#rCreate","#rJoin","#pCreate"].forEach(s=>q(s)?.addEventListener("click",e=>{if(e.isTrusted)match=null},true));
+setInterval(()=>{if(!match||!me2||!G||!G.res||code!=="P2P"||G.gid===lastGid)return;
+ const r=/vince il bianco/i.test(G.res)?"w":/vince il nero/i.test(G.res)?"b":/patta/i.test(G.res)?"=":null;if(!r)return;lastGid=G.gid;
+ const score=r==="="?.5:r===me?1:0,old=me2.elo;me2.elo=Math.round(old+32*(score-1/(1+10**((match.elo-old)/400))));
+ match.elo=Math.round(match.elo+old-me2.elo);label();draw();
+ db.f.updateDoc(db.f.doc(db.s,"players",user.uid),{elo:me2.elo}).catch(()=>{})},1000);
+setInterval(()=>{if(me2&&!document.hidden)db.f.updateDoc(db.f.doc(db.s,"players",user.uid),{last:Date.now()}).catch(()=>{})},60000);
+draw();
 })();
 </script>
 </body>
