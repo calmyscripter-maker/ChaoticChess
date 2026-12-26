@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Chaotic Chess</title>
+<meta name="claude:search" content="Chaotic Chess è un gioco di scacchi con interfaccia in stile chess.com, giocabile sullo stesso dispositivo o online con un codice stanza. Ha tre modalità: Chess classico, Gamble Chess (il pezzo mosso cambia a caso) e Gamble Chess 2 (tutti i tuoi pezzi cambiano a ogni mossa). Scacchiera verde, tema scuro, per PC e mobile.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -88,7 +89,7 @@ button{transition:filter .15s,transform .1s}button:hover{filter:brightness(1.12)
 .st{font-weight:800;font-size:17px;margin-bottom:8px}
 .ml{max-height:110px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:var(--mut);margin-bottom:10px}
 .ml b{color:var(--tx)}
-@media (min-width:860px){
+@media (min-width:99999px){
  .play{flex-direction:row;align-items:flex-start;justify-content:center;gap:18px}
  .play{--s:min(calc(100vh - 150px),640px,60vw);justify-content:center}
  .side{width:290px;flex:none}
@@ -156,8 +157,8 @@ button.pri:active{box-shadow:0 2px 0 var(--gd)}
 .tools{display:flex;margin:auto 0 0!important;background:#21201d}
 .tools button{flex:1;min-width:0;background:transparent;box-shadow:none;border-radius:0;color:#c3c2c0!important;font-size:13px;padding:14px 4px}
 .tools button:hover{background:#3c3a37}
-@media (min-width:860px){.play{--s:min(calc(100vh - 235px),640px,60vw)}.wrap#game{max-width:1100px}.side{height:var(--s);width:330px;margin-top:50px}.ml{flex:1;max-height:none;min-height:0}}
-@media (max-width:859px){
+@media (min-width:99999px){.play{--s:min(calc(100vh - 235px),640px,60vw)}.wrap#game{max-width:1100px}.side{height:var(--s);width:330px;margin-top:50px}.ml{flex:1;max-height:none;min-height:0}}
+@media (max-width:99999px){
  .wrap#game{padding:0;max-width:none}
  .play{--s:min(100vw,calc(100dvh - 250px));gap:0;padding-bottom:64px}
  .col{width:100%;gap:4px}.bar{padding:5px 8px;width:100%;max-width:max(var(--s),100%)}
@@ -175,7 +176,10 @@ button.pri:active{box-shadow:0 2px 0 var(--gd)}
 <body>
 <header>♟️ <div>Chaotic <span>Chess</span></div><button id="bGal" title="Suoni e animazioni" aria-label="Suoni e animazioni" style="margin-left:10px;padding:6px 12px;font-size:22px;line-height:1">🎚️</button><button id="bSnd" style="margin-left:auto;padding:6px 12px">🔊</button></header>
 
-<div class="wrap" id="menu">
+<div class="wrap" id="menu"><div id="prev" data-tab="home"><div class="card" data-tab="home"><h2>Avversario consigliato</h2><p>Accedi per sfidare giocatori veri.</p></div>
+<div class="card" data-tab="home"><h2>Modalità</h2><p>Scegli la modalità e tocca Gioca.</p></div>
+<p style="text-align:center">Questa è solo un’anteprima: per giocare apri il gioco nel browser.</p></div>
+<style>#prev~*{display:none!important}</style>
  <div class="card"><h2>Modalità</h2><div class="modes" id="modes"></div></div>
  <div class="card"><h2>Gioca</h2>
   <button class="pri" style="width:100%" id="bLocal">Stesso dispositivo</button>
@@ -240,7 +244,7 @@ addEventListener("unhandledrejection",e=>showErr(String(e.reason&&e.reason.messa
 const $=s=>document.querySelector(s);
 const SYM={k:"\u265A\uFE0E",q:"\u265B\uFE0E",r:"\u265C\uFE0E",b:"\u265D\uFE0E",n:"\u265E\uFE0E",p:"\u265F\uFE0E"};
 const START="rnbqkbnr"+"pppppppp"+"........".repeat(4)+"PPPPPPPP"+"RNBQKBNR";
-const MODES=[["Chess","Scacchi classici."],["Gamble Chess","Quando muovi, il pezzo diventa un altro pezzo a caso (mai un re). Il re non cambia."],["Gamble Chess 2","Dopo ogni tua mossa tutti i tuoi pezzi (re escluso) diventano pezzi a caso."],["OP King","Il re si muove come al solito (le 8 caselle attorno) e anche come il cavallo. I due re non possono comunque toccarsi. Niente arrocco."],["Combination","Se catturi un tuo pezzo, i due si combinano: il pezzo che cattura si muove come entrambi (es. cavallo + regina). Il re non si combina."],["Chaos!","All’inizio gira una ruota: il pezzo estratto sostituisce tutti i pezzi (re escluso), per entrambi i giocatori."],["Evolution","Quando un pezzo cattura, si evolve: pedone → alfiere → cavallo → torre → regina (la regina non cambia). Se il re cattura, diventa un re OP: muove come re e anche come cavallo."],["TUTTI RE!","Tutti i pezzi si muovono solo come il re: un passo in qualsiasi direzione. Niente arrocco, doppio passo o promozione."]];
+const MODES=[["Chess","Scacchi classici."],["Gamble Chess","Quando muovi, il pezzo diventa un altro pezzo a caso (mai un re). Il re non cambia."],["Gamble Chess 2","Dopo ogni tua mossa tutti i tuoi pezzi (re escluso) diventano pezzi a caso."],["OP King","Il re si muove come al solito (le 8 caselle attorno) e anche come il cavallo. I due re non possono comunque toccarsi. Niente arrocco."],["Combination","Se catturi un tuo pezzo, i due si combinano: il pezzo che cattura si muove come entrambi (es. cavallo + regina). Il re non si combina."],["Chaos!","All’inizio gira una ruota: il pezzo estratto sostituisce tutti i pezzi (re escluso), per entrambi i giocatori."],["Evolution","Quando un pezzo cattura, si evolve: pedone → alfiere → cavallo → torre → regina (la regina non cambia). Se il re cattura, diventa un re OP: muove come re e anche come cavallo."],["TUTTI RE!","Tutti i pezzi si muovono solo come il re: un passo in qualsiasi direzione. Niente arrocco, doppio passo o promozione."],["ChatGPT Rules","I pezzi ogni tanto fanno mosse illegali: teletrasporti, salti, catture dei propri pezzi, re lasciato sotto scacco. Se catturi il re, vinci."]];
 let shownGid=null,G=null,me=null,sel=null,leg=[],flip=false,ref=null,unsub=null,code=null,db=null,mode=0;
 const isW=p=>p!=="."&&p===p.toUpperCase();
 const N=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],O=[[1,0],[-1,0],[0,1],[0,-1]],X=[[1,1],[1,-1],[-1,1],[-1,-1]];
@@ -258,11 +262,20 @@ function gen(b,i,att,ep){
 function attacked(b,sq,byW){for(let i=0;i<64;i++)if(b[i]!=="."&&isW(b[i])===byW&&gen(b,i,1).includes(sq))return true;return false}
 function kidx(b,w){return b.findIndex(p=>p!=="."&&p[0]===(w?"K":"k"))}
 function inCheck(b,w){const k=kidx(b,w);return k>=0&&attacked(b,k,!w)}
-function legal(b,i,ep,cr){const w=isW(b[i]),p=b[i].toLowerCase();
+function legalBase(b,i,ep,cr){const w=isW(b[i]),p=b[i].toLowerCase();
  const m=gen(b,i,0,ep).filter(to=>{const n=b.slice();if(p.includes("p")&&to===ep&&b[to]==="."&&(to&7)!==(i&7)&&(to>>3)===(i>>3)+(w?-1:1))n[(i>>3)*8+(to&7)]=".";n[to]=n[i];n[i]=".";return!inCheck(n,w)});
  if(p==="k"&&cr&&G.mode!==3&&G.mode!==7&&i===(w?60:4)&&!inCheck(b,w)){const o=w?56:0,R=w?"R":"r";
   if(cr.includes(w?"K":"k")&&b[o+7]===R&&b[o+5]==="."&&b[o+6]==="."&&!attacked(b,o+5,!w)&&!attacked(b,o+6,!w))m.push(o+6);
   if(cr.includes(w?"Q":"q")&&b[o]===R&&b[o+1]==="."&&b[o+2]==="."&&b[o+3]==="."&&!attacked(b,o+3,!w)&&!attacked(b,o+2,!w))m.push(o+2)}
+ return m}
+/* ChatGPT Rules: ogni tanto un pezzo riceve mosse illegali (stessa posizione = stesse mosse) */
+function legal(b,i,ep,cr){const m=legalBase(b,i,ep,cr);if(!G||G.mode!==8||b[i][0].toLowerCase()==="k")return m;
+ let h=2166136261;for(const c of G.gid+"|"+i+"|"+b.join(","))h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+ const caso=()=>{h=(h+0x6D2B79F5)>>>0;let t=Math.imul(h^h>>>15,h|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+ if(caso()>=.1)return m;
+ const w=isW(b[i]),pedone=b[i][0].toLowerCase()==="p";
+ const libere=b.map((q,t)=>t).filter(t=>t!==i&&!m.includes(t)&&b[t][0].toLowerCase()!=="k"&&!(pedone&&(t>>3)===(w?7:0)));
+ for(let n=caso()<.5?1:2;n&&libere.length;n--)m.push(libere.splice(caso()*libere.length|0,1)[0]);
  return m}
 function hasMove(b,w,ep,cr){for(let i=0;i<64;i++)if(b[i]!=="."&&isW(b[i])===w&&legal(b,i,ep,cr).length)return true;return false}
 function rnd(row,w){let t;do{t="pnbrq"[Math.random()*5|0]}while(t==="p"&&row===(w?0:7));return w?t.toUpperCase():t}
@@ -276,8 +289,9 @@ function doMove(from,to,trappola){
  const b0=G.b.slice(),ep0=G.ep,cr0=G.cr||"",
   b=[...G.b],w=isW(b[from]),mp=b[from][0].toLowerCase(),m=G.mode;
  let cr=G.cr||"",ep=-1,tag="";
- let capt=b[to]!=="."&&isW(b[to])!==w;if(b[from].toLowerCase().includes("p")&&to===G.ep&&b[to]==="."&&(from&7)!==(to&7)){b[(from>>3)*8+(to&7)]=".";capt=true}
- if(mp==="k"&&m!==3&&b[from].length===1&&Math.abs((to&7)-(from&7))===2){const ks=to>from,rf=ks?from+3:from-4;b[ks?from+1:from-1]=b[rf];b[rf]=".";tag=ks?" O-O":" O-O-O"}
+  const illegale=m===8&&!legalBase(b0,from,ep0,cr0).includes(to);if(illegale)tag=" 🤖";
+ let capt=b[to]!=="."&&isW(b[to])!==w;if(b[from].toLowerCase().includes("p")&&!illegale&&to===G.ep&&b[to]==="."&&(from&7)!==(to&7)){b[(from>>3)*8+(to&7)]=".";capt=true}
+ if(!illegale&&mp==="k"&&m!==3&&b[from].length===1&&Math.abs((to&7)-(from&7))===2){const ks=to>from,rf=ks?from+3:from-4;b[ks?from+1:from-1]=b[rf];b[rf]=".";tag=ks?" O-O":" O-O-O"}
  const RM={60:"KQ",63:"K",56:"Q",4:"kq",7:"k",0:"q"};for(const s of[from,to])for(const ch of RM[s]||"")cr=cr.replace(ch,"");
  if(m===4&&b[to]!=="."&&isW(b[to])===w){const ts=new Set((b[from]+b[to]).toLowerCase());if(ts.has("q")){ts.delete("r");ts.delete("b")}const base=b[from][0].toLowerCase();ts.delete(base);const s=base+[...ts].join("");b[from]=w?s.toUpperCase():s;tag=" ⚡"}
  b[to]=b[from];b[from]=".";
@@ -285,12 +299,13 @@ function doMove(from,to,trappola){
  if((m===0||m>2&&m!==7)&&mp==="p"&&(to>>3===0||to>>3===7))b[to]=(w?"Q":"q")+b[to].slice(1);
  if(m===1&&mp!=="k"){b[to]=rnd(to>>3,w);tag=" → "+SYM[b[to].toLowerCase()]}
  if(m===2){for(let i=0;i<64;i++)if(b[i]!=="."&&isW(b[i])===w&&b[i].toLowerCase()!=="k")b[i]=rnd(i>>3,w);tag=" 🎲"}
- if(mp==="p"&&Math.abs(to-from)===16&&b[to].toLowerCase()==="p")ep=(from+to)/2;
+ if(!illegale&&mp==="p"&&Math.abs(to-from)===16&&b[to].toLowerCase()==="p")ep=(from+to)/2;
  const ng={b:b,t:w?"b":"w",mode:m,mv:[...G.mv,nm(from)+"–"+nm(to)+tag],last:[from,to],res:null,joined:G.joined,cr:cr,ep:ep,
   rk:(()=>{const k=G.rk||{w:null,b:null},sd=w?"w":"b",od=w?"b":"w";return{[sd]:null,[od]:k[od]&&k[od].i===to?null:k[od]}})(),
   rt:G.rt||{w:[0,0,0,0,0,0],b:[0,0,0,0,0,0]}};
  if(!hasMove(b,!w,ep,cr))ng.res=inCheck(b,!w)?"Scacco matto! Vince il "+(w?"Bianco":"Nero"):"Stallo — patta";
- if(bot&&bot.name==="2o2"&&w!==(bot.side==="w")&&rookSac(b0,b,from,to,ep))ng.rook=true;
+   if(kidx(b,!w)<0)ng.res="Scacco matto! Vince il "+(w?"Bianco":"Nero");
+  if(bot&&bot.name==="2o2"&&w!==(bot.side==="w")&&rookSac(b0,b,from,to,ep))ng.rook=true;
  ng.angry=G.angry||!!(bot&&bot.name==="Sere20Giugno"&&w!==(bot.side==="w")&&b0[to]!=="."&&isW(b0[to])!==w&&b0[to].toLowerCase().includes("q"));
  ng.urla=ng.angry&&!G.angry;
  ng.sosp=G.sosp||!!(bot&&bot.name==="2o2"&&w!==(bot.side==="w")&&b0[to]!=="."&&isW(b0[to])!==w&&b0[to].toLowerCase().includes("q"));
@@ -750,7 +765,7 @@ function gp(f){if(gSnd0===null)gSnd0=snd;snd=true;clearTimeout(gT);gT=setTimeout
 function gRestore(){if(gSnd0!==null){snd=gSnd0;gSnd0=null}}
 const gB=()=>$("#gbd"),gsq=i=>gB().querySelector(`.sq[data-i="${i}"]`);
 function gdraw(m,x){x=x||{};let h="";for(let i=0;i<64;i++){const r=i>>3,c=i&7,p=m[i];
- h+=`<div class="sq ${(r+c)%2?"d":"l"}${x.sq&&x.sq[i]?" "+x.sq[i]:""}" data-i="${i}">`+(p?`<i class="${p===p.toUpperCase()?"w":"b"}${x.pc&&x.pc[i]?" "+x.pc[i]:""}">${SYM[p.toLowerCase()]}</i>`:"")+"</div>"}
+ h+=`<div class="sq ${(r+c)%2?"d":"l"}${x.sq&&x.sq[i]?" "+x.sq[i]:""}" data-i="${i}">`+(p?`<i class="p-${p.toLowerCase()} ${p===p.toUpperCase()?"w":"b"}${x.pc&&x.pc[i]?" "+x.pc[i]:""}">${SYM[p.toLowerCase()]}</i>`:"")+"</div>"}
  gB().innerHTML=h}
 function gslide(f,t){const el=gsq(t).querySelector("i"),a=gsq(f).getBoundingClientRect(),c=gsq(t).getBoundingClientRect();
  scivola(el,a,c)}
@@ -821,6 +836,7 @@ K.push("Gioca");for(const [g,x] of Object.entries({"en":"Play","es":"Jugar","fr"
 K.push("Annulla");for(const [g,x] of Object.entries({"en":"Cancel","es":"Cancelar","fr":"Annuler","de":"Abbrechen","pt":"Cancelar","nl":"Annuleren","pl":"Anuluj","ro":"Anulează","tr":"İptal","ru":"Отмена","zh":"取消","ja":"キャンセル"}))L[g][1]+="|"+x;
 K.push("TUTTI RE!");for(const [g,x] of Object.entries({"en":"ALL KINGS!","es":"¡TODOS REYES!","fr":"TOUS ROIS !","de":"ALLE KÖNIGE!","pt":"TODOS REIS!","nl":"ALLEMAAL KONINGEN!","pl":"SAMI KRÓLOWIE!","ro":"TOȚI REGI!","tr":"HERKES ŞAH!","ru":"ВСЕ КОРОЛИ!","zh":"全是王！","ja":"全員キング！"}))L[g][1]+="|"+x;
 K.push("Tutti i pezzi si muovono solo come il re: un passo in qualsiasi direzione. Niente arrocco, doppio passo o promozione.");for(const [g,x] of Object.entries({"en":"All pieces move only like the king: one step in any direction. No castling, double step or promotion.","es":"Todas las piezas se mueven solo como el rey: una casilla en cualquier dirección. Sin enroque, doble paso ni coronación.","fr":"Toutes les pièces se déplacent seulement comme le roi : une case dans n’importe quelle direction. Pas de roque, de double pas ni de promotion.","de":"Alle Figuren ziehen nur wie der König: ein Feld in jede Richtung. Keine Rochade, kein Doppelschritt, keine Umwandlung.","pt":"Todas as peças movem-se apenas como o rei: uma casa em qualquer direção. Sem roque, avanço duplo ou promoção.","nl":"Alle stukken bewegen alleen als de koning: één veld in elke richting. Geen rokade, dubbele stap of promotie.","pl":"Wszystkie bierki ruszają się tylko jak król: o jedno pole w dowolnym kierunku. Bez roszady, podwójnego ruchu i promocji.","ro":"Toate piesele se mută doar ca regele: un câmp în orice direcție. Fără rocadă, pas dublu sau transformare.","tr":"Bütün taşlar yalnızca şah gibi hareket eder: her yöne bir kare. Rok, çift adım ve terfi yok.","ru":"Все фигуры ходят только как король: на одну клетку в любую сторону. Без рокировки, двойного хода и превращения.","zh":"所有棋子都只能像王一样走：任意方向走一格。没有王车易位、兵走两格和升变。","ja":"すべての駒がキングと同じ動きだけをします：どの方向にも1マス。キャスリング、2マス前進、昇格はありません。"}))L[g][1]+="|"+x;
+K.push("I pezzi ogni tanto fanno mosse illegali: teletrasporti, salti, catture dei propri pezzi, re lasciato sotto scacco. Se catturi il re, vinci.");for(const [g,x] of Object.entries({"en": "Pieces sometimes make illegal moves: teleports, jumps, capturing your own pieces, leaving the king in check. Capture the king to win.", "es": "Las piezas a veces hacen jugadas ilegales: teletransportes, saltos, capturas propias, rey dejado en jaque. Si capturas al rey, ganas.", "fr": "Les pièces font parfois des coups illégaux : téléportations, sauts, prises de ses propres pièces, roi laissé en échec. Prends le roi pour gagner.", "de": "Figuren machen manchmal illegale Züge: Teleport, Sprünge, eigene Figuren schlagen, König im Schach lassen. Wer den König schlägt, gewinnt.", "pt": "As peças às vezes fazem jogadas ilegais: teletransportes, saltos, capturas das próprias peças, rei deixado em xeque. Captura o rei para vencer.", "nl": "Stukken doen soms illegale zetten: teleporteren, springen, eigen stukken slaan, de koning schaak laten staan. Sla de koning om te winnen.", "pl": "Figury czasem robią nielegalne ruchy: teleportacje, skoki, bicie własnych figur, król zostawiony w szachu. Zbij króla, aby wygrać.", "ro": "Piesele fac uneori mutări ilegale: teleportări, salturi, capturarea propriilor piese, rege lăsat în șah. Capturează regele ca să câștigi.", "tr": "Taşlar bazen kural dışı hamle yapar: ışınlanma, atlama, kendi taşını alma, şahı açıkta bırakma. Şahı alan kazanır.", "ru": "Фигуры иногда делают нелегальные ходы: телепорты, прыжки, взятие своих фигур, король остаётся под шахом. Возьмите короля, чтобы победить.", "zh": "棋子偶尔会走违规着法：瞬移、跳子、吃己方棋子、让王处于被将军状态。吃掉王即获胜。", "ja": "駒がときどき反則の手を指します：瞬間移動、飛び越え、味方の駒を取る、王手を放置する。キングを取れば勝ち。"}))L[g][1]+="|"+x;
 K.push("Voci dei bot");const V={en:"Bot voices",es:"Voces de los bots",fr:"Voix des bots",de:"Bot-Stimmen",pt:"Vozes dos bots",nl:"Botstemmen",pl:"Głosy botów",ro:"Vocile boților",tr:"Bot sesleri",ru:"Голоса ботов",zh:"机器人语音",ja:"ボットの声"};
 for(const k in V)L[k][1]+="|"+V[k];
 K.push("Trappola! Hai perso");const T={en:"Trap! You lose",es:"¡Trampa! Has perdido",fr:"Piège ! Tu as perdu",de:"Falle! Verloren",pt:"Armadilha! Perdeste",nl:"Val! Je verliest",pl:"Pułapka! Przegrywasz",ro:"Capcană! Ai pierdut",tr:"Tuzak! Kaybettin",ru:"Ловушка! Вы проиграли",zh:"陷阱！你输了",ja:"罠だ！あなたの負け"};
@@ -898,6 +914,8 @@ dialog{border:0;border-radius:14px;background:var(--panel);color:var(--tx);width
 dialog::backdrop{background:#000a}dialog input{box-sizing:border-box;width:100%;margin:6px 0;padding:12px;border-radius:8px;border:1px solid var(--mut);background:var(--panel2);color:var(--tx);font:inherit}
 dialog button{width:100%;margin-top:10px}
 </style>
+<style id="pc">@media (min-width:600px){.wrap#menu,.wrap#game{max-width:460px!important;margin:0 auto!important}.play{--s:min(460px,calc(100vh - 230px))!important}}</style>
+<style id="pz">.sq i[class*="p-"]{display:block;width:100%;height:100%;color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0!important;background:center/92% no-repeat}.sq i.p-p.w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%23f9f7f1%22%20stroke%3D%22%234b4845%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2037q6-7%205-15h5q-1%208%205%2015z%22/%3E%3Cellipse%20cx%3D%2222.5%22%20cy%3D%2222%22%20rx%3D%228%22%20ry%3D%223%22/%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2214%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-p.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%2357534f%22%20stroke%3D%22%23262421%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2037q6-7%205-15h5q-1%208%205%2015z%22/%3E%3Cellipse%20cx%3D%2222.5%22%20cy%3D%2222%22%20rx%3D%228%22%20ry%3D%223%22/%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2214%22%20r%3D%227%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-r.w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%23f9f7f1%22%20stroke%3D%22%234b4845%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2037l2-18h13l2%2018z%22/%3E%3Cpath%20d%3D%22M11%2019V8h6v4h3V8h5v4h3V8h6v11z%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-r.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%2357534f%22%20stroke%3D%22%23262421%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2037l2-18h13l2%2018z%22/%3E%3Cpath%20d%3D%22M11%2019V8h6v4h3V8h5v4h3V8h6v11z%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-b.w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%23f9f7f1%22%20stroke%3D%22%234b4845%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2037q4-4%204-9h7q0%205%204%209z%22/%3E%3Cpath%20d%3D%22M22.5%208C12%2017%2013%2026%2017%2028h11c4-2%205-11-5.500-20z%22/%3E%3Ccircle%20cx%3D%2222.500%22%20cy%3D%226%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M25%2014l-5%207%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-b.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%2357534f%22%20stroke%3D%22%23262421%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%2037q4-4%204-9h7q0%205%204%209z%22/%3E%3Cpath%20d%3D%22M22.5%208C12%2017%2013%2026%2017%2028h11c4-2%205-11-5.500-20z%22/%3E%3Ccircle%20cx%3D%2222.500%22%20cy%3D%226%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M25%2014l-5%207%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-n.w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%23f9f7f1%22%20stroke%3D%22%234b4845%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%2037c0-9%209-11%2010-17l-8%205-7-2%201-5%209-8%202-6%205%205c10%203%2012%2016%208%2028z%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2214%22%20r%3D%221%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-n.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%2357534f%22%20stroke%3D%22%23262421%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%2037c0-9%209-11%2010-17l-8%205-7-2%201-5%209-8%202-6%205%205c10%203%2012%2016%208%2028z%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2214%22%20r%3D%221%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-q.w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%23f9f7f1%22%20stroke%3D%22%234b4845%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2037l-6-24%209%2010%205.500-15%205.500%2015%209-10-6%2024z%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2211%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2222.500%22%20cy%3D%226%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2211%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-q.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%2357534f%22%20stroke%3D%22%23262421%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2037l-6-24%209%2010%205.500-15%205.500%2015%209-10-6%2024z%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%2211%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2222.500%22%20cy%3D%226%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2237%22%20cy%3D%2211%22%20r%3D%223%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-k.w{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%23f9f7f1%22%20stroke%3D%22%234b4845%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%203h5v4h4v5h-4v6h-5v-6h-4V7h4z%22/%3E%3Cpath%20d%3D%22M14%2037c-12-12-4-24%208.500-18C35%2013%2043%2025%2031%2037z%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}.sq i.p-k.b{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2045%2045%22%3E%3Cg%20fill%3D%22%2357534f%22%20stroke%3D%22%23262421%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%203h5v4h4v5h-4v6h-5v-6h-4V7h4z%22/%3E%3Cpath%20d%3D%22M14%2037c-12-12-4-24%208.500-18C35%2013%2043%2025%2031%2037z%22/%3E%3Cpath%20d%3D%22M10%2043q0-5%205-6h15q5%201%205%206z%22/%3E%3C/g%3E%3C/svg%3E")!important}</style>
 <nav id="nav"><button class="pri" id="go">Gioca</button><div id="tabs">
 <button data-t="home"><i>♟️</i>Home</button><button data-t="bot"><i>🤖</i>Bot</button><button data-t="online"><i>🌐</i>Online</button><button data-t="altro"><i>☰</i>Altro</button></div></nav>
 <dialog id="dlg"></dialog>
@@ -905,6 +923,7 @@ dialog button{width:100%;margin-top:10px}
 (()=>{
 const q=s=>document.querySelector(s),menu=q("#menu"),card=s=>q(s).closest(".card");
 const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+document.querySelectorAll("#prev,#prev+style").forEach(e=>e.remove());
 /* avversari: account veri */
 const opp=document.createElement("div");opp.className="card";
 opp.innerHTML='<h2>Avversario consigliato</h2><p id="myelo"></p><div id="opp"></div>';menu.prepend(opp);
